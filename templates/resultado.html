@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <title>Resultados - Trivia JJK</title>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Fin de la Masacre de Shibuya</h1>
+        
+        <p>Tu puntaje final es: <strong style="color: #e7a3f0;">{{ puntaje }}</strong> de {{ total }}</p>
+
+        <div style="margin: 20px 0; font-style: italic; font-size: 1.1rem;">
+            {% if puntaje == total %}
+                <p style="color: #e7a3f0;">¡La rompiste! Dedicate a responder trivias de Jujutsu</p>
+            {% elif puntaje >= 6 %}
+                <p style="color: #f79ab9;">Estas en camino, lo hiciste muy bien c:</p>
+            {% else %}
+                <p style="color: #ee8585;">Me parece que no sabes que es Jujutsu Kaisen</p>
+            {% endif %}
+        </div>
+
+        <a href="/" style="text-decoration: none;">
+            <button type="button">Volver a empezar</button>
+        </a>
+    </div>
+
+</body>
+</html>

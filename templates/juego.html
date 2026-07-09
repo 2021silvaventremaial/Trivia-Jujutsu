@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <title>Trivia Jujutsu Kaisen</title>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Pregunta N° {{ numero }}</h1>
+        <p><strong>{{ pregunta }}</strong></p>
+
+        <form action="/juego" method="POST">
+            
+            {% for opcion in opciones %}
+                <label class="opcion-tarjeta">
+                    <input type="radio" name="opcion" value="{{ opcion }}" required>
+                    <span>{{ opcion }}</span>
+                </label>
+            {% endfor %}
+
+            <br>
+            <button type="submit">Enviar respuesta</button>
+        </form>
+    </div>
+
+</body>
+</html>
